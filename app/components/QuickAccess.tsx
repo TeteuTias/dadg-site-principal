@@ -95,8 +95,8 @@ export default function QuickAccess() {
     >
       <motion.div variants={item} className={`${glass} col-span-2 flex flex-col p-8 sm:p-10 md:row-span-2`}>
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-blue-400 opacity-10 blur-[70px]" />
-        <QrIlustrado animar={false} className="absolute -bottom-10 -right-10 w-44 rotate-[-8deg] opacity-[0.09] xl:hidden" />
-        <QrIlustrado className="absolute bottom-9 right-9 hidden w-36 rotate-[4deg] xl:block" />
+        <QrIlustrado animar={false} className="absolute -bottom-10 -right-10 hidden w-44 rotate-[-8deg] opacity-[0.09] sm:block xl:hidden" />
+        <QrIlustrado className="relative order-last mt-[30px] block w-32 rotate-[4deg] sm:hidden xl:absolute xl:bottom-9 xl:right-9 xl:mt-0 xl:block xl:w-36" />
 
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">Área do aluno</p>
         <h3 className="mb-4 font-serif text-3xl font-bold text-white sm:text-4xl">

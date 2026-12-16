@@ -38,7 +38,7 @@ export default function CoordinatorTemplate({ profile, children }: CoordinatorTe
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-[320px]">
+            <div className="mx-auto w-full max-w-[264px] sm:max-w-[320px]">
               <div className="relative rounded-[32px] border border-white/60 bg-white/78 p-4 shadow-[0_24px_60px_rgba(7,48,89,0.12)] dark:border-white/10 dark:bg-slate-900/72">
                 <div
                   className="absolute inset-x-10 top-0 h-32 rounded-full blur-3xl"
