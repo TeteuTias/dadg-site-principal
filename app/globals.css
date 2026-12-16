@@ -324,3 +324,9 @@ body::before {
 
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* v2: header no tablet (768 a 1023 px): os links do topo não batem na logo do centro */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header-links-v2 { gap: 12px !important; }
+  .header-links-v2 a { font-size: 12px !important; letter-spacing: .04em; }
+}

@@ -75,7 +75,7 @@ export default function HeroPrincipal() {
 
         <motion.h1
           variants={subir}
-          className="font-serif text-[2.4rem] font-bold leading-[1.04] tracking-tight text-white [text-wrap:balance] sm:text-6xl md:text-7xl lg:text-[5.4rem]"
+          className="font-serif text-[2.4rem] font-normal leading-[1.04] tracking-tight text-white [text-wrap:balance] sm:text-6xl md:text-7xl lg:text-[5.4rem]"
         >
           Diretório Acadêmico
           <span className="mt-1 block text-[var(--gold-400)]">Diogo Guimarães</span>

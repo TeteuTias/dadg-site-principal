@@ -258,7 +258,7 @@ export const coordinatorProfiles: Record<CoordinatorSlug, CoordinatorProfile> = 
         text: "Ser a ponte entre setores, pessoas e ideias com empatia, organização e excelência.",
       },
       {
-        title: "Missao operacional",
+        title: "Missão operacional",
         text: "Garantir inovação e organização para os processos de certificados e melhorar continuamente a experiência digital dos discentes.",
       },
       {

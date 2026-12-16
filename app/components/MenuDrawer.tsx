@@ -181,7 +181,7 @@ export default function MenuDrawer({ blogEnabled = true }: { blogEnabled?: boole
           </div>
 
           <div
-            className="absolute left-1/2 -translate-x-1/2 w-[220px] h-[55px] md:w-[280px] md:h-[65px] z-[99]"
+            className="absolute left-1/2 -translate-x-1/2 w-[170px] h-[34px] md:w-[210px] md:h-[40px] z-[99]"
             style={{
               top: "calc(100% - 1px)",
               color: headerBackgroundColor,
@@ -193,14 +193,14 @@ export default function MenuDrawer({ blogEnabled = true }: { blogEnabled?: boole
             </svg>
           </div>
 
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 top-[2px] md:top-[6px] w-[75px] h-[75px] md:w-[90px] md:h-[90px] z-[100] cursor-pointer hover:scale-105 transition-transform">
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2 -top-[3px] md:-top-[2px] w-[75px] h-[75px] md:w-[90px] md:h-[90px] z-[100] cursor-pointer hover:scale-105 transition-transform">
             <div className="relative w-full h-full">
               <Image src="/dadg_sem_fundo.png" alt="Logo DADG" fill className="object-contain drop-shadow-sm" priority />
             </div>
           </Link>
 
           <div style={{ display: "flex", alignItems: "center", gap: headerGap }}>
-            <div className="hidden md:flex" style={{ justifyContent: "flex-end", alignItems: "center", gap: headerGap, textTransform: "uppercase" }}>
+            <div className="hidden md:flex header-links-v2" style={{ justifyContent: "flex-end", alignItems: "center", gap: headerGap, textTransform: "uppercase" }}>
               <Link href="/" style={{ color: "white", textDecoration: "none", fontSize: headerFontSize, transition: "color 0.2s hover:text-blue-200" }}>Início</Link>
               {blogEnabled && (
                 <Link href="/blog" style={{ color: "white", textDecoration: "none", fontSize: headerFontSize, transition: "color 0.2s hover:text-blue-200" }}>Blog</Link>

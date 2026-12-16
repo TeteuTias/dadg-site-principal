@@ -13,11 +13,14 @@ import Footer from "./components/Footer";
 import UpcomingSchedulePopup from "./components/UpcomingSchedulePopup";
 import ForaDoEntrar from "./components/ForaDoEntrar";
 import { getSiteSettings } from "@/lib/siteSettings";
-import { Inter, Playfair_Display } from "next/font/google";
+import { IBM_Plex_Sans, Playfair_Display } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
 
-const inter = Inter({
+// v2: IBM Plex Sans (a mesma do painel de certificados v2). A variável segue --font-inter
+// para não mexer no tailwind.config nem nas classes font-sans do site.
+const inter = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -103,7 +106,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <MenuDrawer blogEnabled={blogEnabled} />
               <MobileBottomNav blogEnabled={blogEnabled} />
             </ForaDoEntrar>
-            <div className="main-content pb-16 md:pb-0 flex flex-col min-h-screen">
+            <div className="main-content pb-24 md:pb-0 flex flex-col min-h-screen">
               <div id="conteudo" tabIndex={-1} className="flex-grow">
                 {children}
               </div>

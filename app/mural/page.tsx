@@ -44,7 +44,11 @@ export default async function MuralPage() {
             <p className="mt-3 text-lg font-semibold text-slate-950 dark:text-white">
               {unavailable
                 ? "Avisos temporariamente indisponíveis"
-                : `${murais.length} aviso(s) disponível(is)`}
+                : murais.length === 0
+                  ? "Nenhum aviso no momento"
+                  : murais.length === 1
+                    ? "1 aviso disponível"
+                    : `${murais.length} avisos disponíveis`}
             </p>
           </div>
         }
