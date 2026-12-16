@@ -44,7 +44,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative z-10 mt-auto w-full bg-[radial-gradient(60%_90%_at_10%_0%,rgba(79,143,214,0.22),transparent_60%),linear-gradient(180deg,#062a52,#041a31)] text-[15px] text-white">
+    <footer className="relative z-10 mt-auto w-full bg-[radial-gradient(60%_90%_at_10%_100%,rgba(79,143,214,0.16),transparent_60%),linear-gradient(180deg,#001f45,#041a31)] text-[15px] text-white">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-0 px-5 pb-6 pt-12 md:grid-cols-2 md:gap-12 md:px-6 md:pb-14 md:pt-[72px] lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div className="flex flex-col items-center pb-8 text-center md:items-start md:pb-0 md:text-left">
           <Image src="/dadg_sem_fundo.png" alt="Logo DADG" width={112} height={112} className="-mb-4 -mt-5 h-auto w-[104px] object-contain md:-ml-6 md:w-[112px]" />
