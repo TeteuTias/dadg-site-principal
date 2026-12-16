@@ -5,9 +5,23 @@ import { IAcademicLeague } from '@/app/lib/models/AcademicLeagues';
 import { FaHeartbeat, FaUserMd, FaStar, FaInfoCircle, FaListUl } from 'react-icons/fa';
 import { ObjectId } from 'bson';
 
+// Corrige na tela nomes cadastrados sem acento ou em minúsculas (o cadastro no banco não é alterado)
+function nomeLiga(nome?: string) {
+  if (!nome) return nome;
+  const minusculas = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+  return nome
+    .replace(/^liga acad[eê]mica/i, 'Liga Acadêmica')
+    .split(' ')
+    .map((p, i) => (i > 0 && minusculas.has(p) ? p : p.charAt(0).toLocaleUpperCase('pt-BR') + p.slice(1)))
+    .join(' ');
+}
+
 export default function LamePage({ params }: { params: Promise<{ id: string }> }) {
 
   const [data, setData] = useState<IAcademicLeague | null>(null)
+  // Logo: tenta .png, depois .jpg; se nenhuma existir, o círculo some (ex.: LAMI)
+  const [tentouJpg, setTentouJpg] = useState(false)
+  const [semLogo, setSemLogo] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -38,17 +52,20 @@ export default function LamePage({ params }: { params: Promise<{ id: string }> }
   return (
     <main className="lame-main">
       <div className="lame-header">
-        <div className="lame-logo-circle-pro">
-          <img
-            src={"/leagues/" + data?.acronym.toLocaleLowerCase() + ".png"}
-            alt="Logo CLAM"
-            className='rounded-full'
-            width={180}
-            height={180}
-          />
-        </div>
+        {!semLogo && data?.acronym && (
+          <div className="lame-logo-circle-pro">
+            <img
+              src={"/leagues/" + data.acronym.toLocaleLowerCase() + (tentouJpg ? ".jpg" : ".png")}
+              alt={`Logo ${data.acronym}`}
+              className='rounded-full'
+              width={180}
+              height={180}
+              onError={() => (tentouJpg ? setSemLogo(true) : setTentouJpg(true))}
+            />
+          </div>
+        )}
         <div className="lame-title-block">
-          <h1 className="lame-title-gradient">{data?.name}</h1>
+          <h1 className="lame-title-gradient">{nomeLiga(data?.name)}</h1>
           <div className="lame-info-card-pro">
             <div className="lame-info-item-pro">
               <FaStar className="lame-info-icon" />

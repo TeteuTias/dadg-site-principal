@@ -263,3 +263,21 @@
     font-size: 1.3rem;
   }
 }
+/* v2: margens no celular, logo inteira abaixo do header, título branco, Sigla e Área lado a lado */
+.lame-main { padding-left: 16px !important; padding-right: 16px !important; }
+.lame-main > * { max-width: 880px; margin-left: auto !important; margin-right: auto !important; }
+.lame-header { gap: 20px; }
+.lame-logo-circle-pro { width: 148px !important; height: 148px !important; padding: 6px; background: #fff; border-radius: 50%; overflow: hidden; box-shadow: 0 14px 34px rgba(0,40,30,.28); flex: none; }
+.lame-logo-circle-pro img { width: 100% !important; height: 100% !important; object-fit: contain; }
+.lame-title-gradient { background: none !important; -webkit-text-fill-color: #fff !important; color: #fff !important; font-size: clamp(24px, 6vw, 40px) !important; line-height: 1.2 !important; letter-spacing: -.01em !important; text-wrap: balance; }
+.lame-info-card-pro { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; padding: 0 !important; width: min(100%, 360px); margin-inline: auto; overflow: hidden; }
+.lame-info-item-pro { padding: 16px 12px !important; }
+.lame-info-item-pro + .lame-info-item-pro { border-left: 1px solid rgba(255,255,255,.2); }
+.lame-info-label-pro { color: rgba(255,255,255,.75) !important; }
+.lame-section-card { border-radius: 22px !important; padding: 22px 20px !important; }
+.lame-section-title { font-size: 20px !important; }
+.lame-section-content, .lame-section-list { font-size: 16px !important; line-height: 1.65 !important; }
+@media (min-width: 768px) { .lame-section-card { padding: 28px 32px !important; } }
+/* espaço abaixo do header (vale com ou sem logo) */
+.lame-header { padding-top: 72px !important; }
+@media (min-width: 768px) { .lame-header { padding-top: 136px !important; } }

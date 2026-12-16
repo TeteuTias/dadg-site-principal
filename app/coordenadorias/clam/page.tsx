@@ -46,13 +46,13 @@ export default async function CLAMPage() {
         >
           <span>
             <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">
-              Inscricoes
+              Inscrições
             </span>
             <span className="mt-2 block text-2xl font-semibold text-slate-950 dark:text-white">
               Processos seletivos das ligas
             </span>
             <span className="mt-2 block text-sm leading-7 text-slate-600 dark:text-slate-300">
-              Veja os editais abertos, faca sua inscricao e escolha as ligas em que quer concorrer.
+              Veja os editais abertos, faça sua inscrição e escolha as ligas em que quer concorrer.
             </span>
           </span>
           <span className="inline-flex w-max items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white">

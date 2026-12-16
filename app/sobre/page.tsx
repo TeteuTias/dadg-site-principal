@@ -40,7 +40,7 @@ export default function SobrePage() {
           description="Entidade representativa dos estudantes de Medicina do Imepac, comprometida com organização, integração e vida acadêmica."
         />
         <InfoCard
-          title="Missao"
+          title="Missão"
           description="Representar e defender os interesses dos estudantes, promovendo atividades acadêmicas, culturais e sociais."
         />
         <InfoCard
