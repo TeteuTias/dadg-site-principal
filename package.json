@@ -51,6 +51,7 @@
     "framer-motion": "^11.0.3",
     "html2canvas": "^1.4.1",
     "jose": "^6.2.3",
+    "jszip": "3.10.1",
     "lucide-react": "^0.508.0",
     "mongoose": "^8.24.11",
     "next": "^16.4.6",
