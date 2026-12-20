@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, LoaderCircle, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Download, LoaderCircle, Search, ShieldCheck } from "lucide-react";
 import { PageHero, InfoCard } from "@/app/components/site-sections";
 
 type Result = { _id: string; ownerName: string; eventName: string };
@@ -17,6 +17,7 @@ function SearchInput() {
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(false);
   const [activeQuery, setActiveQuery] = useState("");
+  const [preparando, setPreparando] = useState(false);
 
   // Versões antigas guardavam a busca e os resultados (dados pessoais) no navegador.
   useEffect(() => {
@@ -58,6 +59,33 @@ function SearchInput() {
       setError(error instanceof Error ? error.message : "Falha de conexão.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  // Baixar todos em ZIP: junta todas as páginas da busca e abre a página de lote (mesmo PDF do botão "Baixar").
+  async function baixarTodos() {
+    const janela = window.open("about:blank", "_blank"); // abre já no clique (senão o navegador bloqueia)
+    setPreparando(true);
+    setError("");
+    try {
+      const ids = new Set(results.map((r) => r._id));
+      let p = page, temMais = more;
+      while (temMais && p < 40) {
+        p += 1;
+        const response = await fetch(`/api/get/myCertificate/${encodeURIComponent(activeQuery)}?page=${p}`, { cache: "no-store" });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.message || body.error || "Não foi possível listar os certificados.");
+        for (const c of body.data as Result[]) ids.add(c._id);
+        temMais = body.hasMore === true;
+      }
+      const url = `/certificados/lote#${new URLSearchParams({ ids: [...ids].join(","), nome: activeQuery }).toString()}`;
+      if (janela && !janela.closed) janela.location.href = url;
+      else window.location.href = url;
+    } catch (e) {
+      janela?.close();
+      setError(e instanceof Error ? e.message : "Falha de conexão.");
+    } finally {
+      setPreparando(false);
     }
   }
 
@@ -126,13 +154,21 @@ function SearchInput() {
 
       {results.length > 0 ? (
         <div className="space-y-4">
-          <p
-            aria-live="polite"
-            className="px-1 text-xs font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400"
-          >
-            {results.length}
-            {more ? "+" : ""} {results.length === 1 && !more ? "certificado encontrado" : "certificados encontrados"}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+            <p aria-live="polite" className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400">
+              {results.length}
+              {more ? "+" : ""} {results.length === 1 && !more ? "certificado encontrado" : "certificados encontrados"}
+            </p>
+            <button
+              type="button"
+              disabled={preparando}
+              onClick={() => void baixarTodos()}
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--brand-800)] px-5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(7,48,89,0.18)] transition-colors hover:bg-[var(--brand-900)] disabled:opacity-70"
+            >
+              {preparando ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+              {preparando ? "Preparando…" : results.length === 1 && !more ? "Baixar em ZIP" : "Baixar todos em ZIP"}
+            </button>
+          </div>
           {results.map((certificate) => (
             <Link
               key={certificate._id}
